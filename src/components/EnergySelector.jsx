@@ -33,11 +33,13 @@ export function EnergySelector({ value, onChange }) {
         <p className="text-stone-400 dark:text-stone-500 text-sm">This helps keep your plans realistic.</p>
       </div>
 
-      <div className="flex gap-2 sm:flex-1 sm:justify-end">
+      <div className="flex gap-2 sm:flex-1 sm:justify-end" role="group" aria-label="Energy level">
         {LEVELS.map(({ id, label, icon, active, inactive }) => (
           <button
             key={id}
+            type="button"
             onClick={() => onChange(id)}
+            aria-pressed={value === id}
             className={[
               'flex items-center gap-1.5 py-1.5 px-3 rounded-xl border text-xs font-medium transition-all duration-200',
               value === id ? active : inactive,

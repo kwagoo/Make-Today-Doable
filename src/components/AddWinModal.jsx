@@ -14,18 +14,19 @@ export function AddWinModal({ onAdd, onClose, editWin }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/20 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white dark:bg-stone-800 rounded-3xl w-full max-w-md p-6 animate-slide-up">
-        <h2 className="text-lg font-semibold text-stone-800 dark:text-stone-100 mb-1">
+      <div role="dialog" aria-modal="true" aria-labelledby="win-dialog-title" className="bg-white dark:bg-stone-800 rounded-3xl w-full max-w-md p-6 animate-slide-up">
+        <h2 id="win-dialog-title" className="text-lg font-semibold text-stone-800 dark:text-stone-100 mb-1">
           {editWin ? 'Edit your win' : 'Add a win'}
         </h2>
         <p className="text-sm text-stone-400 dark:text-stone-500 mb-5">Keep it small and realistic.</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">
+            <label htmlFor="win-title" className="block text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">
               What's the win?
             </label>
             <input
+              id="win-title"
               type="text"
               value={title}
               onChange={e => setTitle(e.target.value)}
@@ -37,10 +38,11 @@ export function AddWinModal({ onAdd, onClose, editWin }) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">
+            <label htmlFor="win-tiny-step" className="block text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">
               Tiny first step <span className="text-stone-300 dark:text-stone-600 font-normal">(optional)</span>
             </label>
             <input
+              id="win-tiny-step"
               type="text"
               value={tinyStep}
               onChange={e => setTinyStep(e.target.value)}

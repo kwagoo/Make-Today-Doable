@@ -18,6 +18,7 @@ import { RoutinesPage }        from './components/RoutinesPage'
 import { PrivacyPage }         from './components/PrivacyPage'
 import { TermsPage }           from './components/TermsPage'
 import { ReleaseNotesPage }    from './components/ReleaseNotesPage'
+import { GuideSection }        from './components/GuideSection'
 
 function RefreshIcon() {
   return (
@@ -37,7 +38,7 @@ function CalendarIcon() {
 }
 function MenuIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
     </svg>
   )
@@ -60,6 +61,7 @@ function ReleaseToast({ onViewNotes, onDismiss }) {
         </div>
         <button
           onClick={onDismiss}
+          aria-label="Dismiss"
           className="flex-shrink-0 text-stone-300 dark:text-stone-600 hover:text-stone-500 dark:hover:text-stone-400 transition text-xl leading-none"
         >
           ×
@@ -171,7 +173,9 @@ export default function App() {
         <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-stone-50 dark:bg-stone-950 border-b border-stone-200 dark:border-stone-800 sticky top-0 z-10">
           <button
             onClick={() => setMobileSidebarOpen(true)}
-            className="p-1.5 rounded-xl text-stone-500 hover:bg-stone-100 transition"
+            aria-label="Open menu"
+            aria-expanded={mobileSidebarOpen}
+            className="p-1.5 rounded-xl text-stone-500 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800 transition"
           >
             <MenuIcon />
           </button>
@@ -230,6 +234,7 @@ export default function App() {
                       </div>
                       <button
                         onClick={handleNewDay}
+                        aria-label="New day"
                         className="flex items-center gap-1.5 px-3 py-2 rounded-2xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-500 dark:text-stone-400 text-sm hover:bg-stone-50 dark:hover:bg-stone-700 hover:text-stone-700 dark:hover:text-stone-200 transition"
                       >
                         <RefreshIcon />
@@ -260,6 +265,8 @@ export default function App() {
                   <FocusCard wins={data.wins} onStartFocus={handleStartFocus} />
                   <OverwhelmedCard onBreak={() => setShowBreathing(true)} />
                 </div>
+
+                <GuideSection />
 
               </div>
             )}

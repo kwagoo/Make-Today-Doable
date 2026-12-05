@@ -27,7 +27,7 @@ function dateKey(year, month, day) {
 function ChevronLeft() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-      strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+      strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
       <polyline points="15 18 9 12 15 6" />
     </svg>
   )
@@ -35,13 +35,13 @@ function ChevronLeft() {
 function ChevronRight() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-      strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+      strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
       <polyline points="9 18 15 12 9 6" />
     </svg>
   )
 }
 
-function DayCell({ day, entry, isToday, isSelected, onClick }) {
+function DayCell({ day, entry, isToday, isSelected, onClick, dateLabel }) {
   if (!day) return <div />
 
   const completed = entry ? entry.wins.filter(w => w.completed).length : 0
@@ -51,6 +51,8 @@ function DayCell({ day, entry, isToday, isSelected, onClick }) {
   return (
     <button
       onClick={onClick}
+      aria-label={dateLabel}
+      aria-pressed={isSelected}
       className={[
         'relative flex flex-col items-center justify-between rounded-xl p-1.5 sm:p-2 aspect-square text-left transition-all duration-150 border',
         isSelected
@@ -216,6 +218,7 @@ export function CalendarPage({ history = [], todayEntry }) {
           <div className="flex items-center justify-between">
             <button
               onClick={prevMonth}
+              aria-label="Previous month"
               className="w-8 h-8 flex items-center justify-center rounded-xl text-stone-400 dark:text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-700 hover:text-stone-600 dark:hover:text-stone-300 transition"
             >
               <ChevronLeft />
@@ -227,6 +230,7 @@ export function CalendarPage({ history = [], todayEntry }) {
 
             <button
               onClick={nextMonth}
+              aria-label="Next month"
               className="w-8 h-8 flex items-center justify-center rounded-xl text-stone-400 dark:text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-700 hover:text-stone-600 dark:hover:text-stone-300 transition"
             >
               <ChevronRight />
@@ -236,7 +240,7 @@ export function CalendarPage({ history = [], todayEntry }) {
           {/* Day labels */}
           <div className="grid grid-cols-7 gap-1">
             {DAY_LABELS.map(d => (
-              <div key={d} className="text-center text-xs text-stone-300 dark:text-stone-600 font-medium py-1">
+              <div key={d} className="text-center text-xs text-stone-500 dark:text-stone-400 font-medium py-1">
                 {d}
               </div>
             ))}
@@ -252,6 +256,7 @@ export function CalendarPage({ history = [], todayEntry }) {
                   key={i}
                   day={day}
                   entry={entry}
+                  dateLabel={key ? `${MONTH_NAMES[viewMonth]} ${day}, ${viewYear}${key === today ? ', today' : ''}` : undefined}
                   isToday={key === today}
                   isSelected={key === selected}
                   onClick={() => key && setSelected(s => s === key ? null : key)}
@@ -262,9 +267,9 @@ export function CalendarPage({ history = [], todayEntry }) {
 
           {/* Legend */}
           <div className="flex items-center gap-4 pt-1 border-t border-stone-50 dark:border-stone-700 flex-wrap">
-            <p className="text-xs text-stone-300 dark:text-stone-600">Legend:</p>
+            <p className="text-xs text-stone-500 dark:text-stone-400">Legend:</p>
             {[['🌱','1 win'],['🌿','2 wins'],['🌳','3 wins']].map(([icon, label]) => (
-              <span key={label} className="text-xs text-stone-300 dark:text-stone-600 flex items-center gap-1">
+              <span key={label} className="text-xs text-stone-500 dark:text-stone-400 flex items-center gap-1">
                 <span>{icon}</span>{label}
               </span>
             ))}
