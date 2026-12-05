@@ -21,6 +21,11 @@
   * {
     box-sizing: border-box;
   }
+
+  :focus-visible {
+    outline: 2px solid #5a8a5a;
+    outline-offset: 2px;
+  }
 }
 
 @layer utilities {

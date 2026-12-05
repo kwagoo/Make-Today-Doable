@@ -20,21 +20,21 @@
     <meta name="description" content="Make Today Doable is a free, calm daily planning app for people with ADHD or busy minds. Pick 3 small wins, track your energy, and make progress without overwhelm." />
     <meta name="keywords" content="ADHD planner, daily planner, task manager, calm productivity, focus app, ADHD tools, small steps, daily wins" />
     <meta name="author" content="Make Today Doable" />
-    <link rel="canonical" href="https://maketoday.app/" />
+    <link rel="canonical" href="https://www.maketodaydoable.com/" />
 
     <!-- Open Graph (Facebook, LinkedIn, iMessage previews) -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://maketoday.app/" />
+    <meta property="og:url" content="https://www.maketodaydoable.com/" />
     <meta property="og:title" content="Make Today Doable — A Calm Daily Planner for ADHD & Busy Minds" />
     <meta property="og:description" content="Pick 3 small wins. Track your energy. Make progress without the overwhelm. A free daily planning app designed for ADHD and busy minds." />
-    <meta property="og:image" content="https://maketoday.app/og-image.png" />
+    <meta property="og:image" content="https://www.maketodaydoable.com/og-image.png" />
 
     <!-- Twitter / X card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://maketoday.app/" />
+    <meta name="twitter:url" content="https://www.maketodaydoable.com/" />
     <meta name="twitter:title" content="Make Today Doable — A Calm Daily Planner for ADHD & Busy Minds" />
     <meta name="twitter:description" content="Pick 3 small wins. Track your energy. Make progress without the overwhelm." />
-    <meta name="twitter:image" content="https://maketoday.app/og-image.png" />
+    <meta name="twitter:image" content="https://www.maketodaydoable.com/og-image.png" />
 
     <!-- App behaviour -->
     <meta name="theme-color" content="#ffffff" />
@@ -47,7 +47,7 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Make Today Doable",
-      "url": "https://maketoday.app/",
+      "url": "https://www.maketodaydoable.com/",
       "description": "A calm daily planning app for people with ADHD or busy minds. Pick 3 small wins, track your energy, and make progress without overwhelm.",
       "applicationCategory": "ProductivityApplication",
       "operatingSystem": "Any",
@@ -62,8 +62,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Hide the static guide once JavaScript runs. The same copy is rendered in the app. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <style>
+      html.js #about { display: none !important; }
+      #about {
+        box-sizing: border-box;
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+        font-family: Inter, system-ui, sans-serif;
+        color: #44403c;
+        line-height: 1.6;
+      }
+      #about h1, #about h2, #about strong, #about summary { color: #292524; }
+      #about h1 { font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+      #about h2 { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
+      #about p { margin: 0.4rem 0; }
+      #about ol { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+      #about li { margin: 0.75rem 0; }
+      #about details { border-top: 1px solid #e7e5e4; padding: 0.75rem 0; }
+      #about details:last-child { border-bottom: 1px solid #e7e5e4; }
+      #about summary { cursor: pointer; font-weight: 600; }
+    </style>
+    <!--FAQ_JSON_LD-->
   </head>
   <body>
+    <!--CRAWL_CONTENT-->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const NAV_ITEMS = [
   { id: 'today',    label: 'Today',    icon: HomeIcon    },
@@ -53,7 +53,44 @@ function MoonIcon() {
   )
 }
 
+function useIsDesktop() {
+  const query = '(min-width: 1024px)'
+  const [desktop, setDesktop] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia(query).matches
+  ))
+
+  useEffect(() => {
+    const media = window.matchMedia(query)
+    const onChange = () => setDesktop(media.matches)
+    onChange()
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
+  return desktop
+}
+
 export function Sidebar({ activeNav, onNavChange, isMobileOpen, onMobileClose, dark, onToggleDark }) {
+  const asideRef = useRef(null)
+  const desktop = useIsDesktop()
+
+  useEffect(() => {
+    const aside = asideRef.current
+    if (!aside) return
+    if (!desktop && !isMobileOpen) aside.setAttribute('inert', '')
+    else aside.removeAttribute('inert')
+  }, [desktop, isMobileOpen])
+
+  useEffect(() => {
+    if (!isMobileOpen) return
+    asideRef.current?.focus()
+    function onKey(event) {
+      if (event.key === 'Escape') onMobileClose?.()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [isMobileOpen, onMobileClose])
+
   return (
     <>
       {/* Mobile backdrop */}
@@ -61,14 +98,18 @@ export function Sidebar({ activeNav, onNavChange, isMobileOpen, onMobileClose, d
         <div
           className="fixed inset-0 bg-black/20 backdrop-blur-sm z-20 lg:hidden"
           onClick={onMobileClose}
+          aria-hidden="true"
         />
       )}
 
       <aside
+        ref={asideRef}
+        tabIndex={-1}
+        aria-label="Primary"
         className={[
           'fixed top-0 left-0 h-full z-30 flex flex-col',
           'w-56 bg-stone-50 dark:bg-stone-950 border-r border-stone-200 dark:border-stone-800',
-          'transition-transform duration-300',
+          'transition-transform duration-300 focus:outline-none',
           'lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:z-auto',
           isMobileOpen ? 'translate-x-0' : '-translate-x-full',
         ].join(' ')}
@@ -84,7 +125,8 @@ export function Sidebar({ activeNav, onNavChange, isMobileOpen, onMobileClose, d
           </div>
           <button
             onClick={onToggleDark}
-            title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={dark}
             className="w-7 h-7 flex items-center justify-center rounded-xl text-stone-400 dark:text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-stone-600 dark:hover:text-stone-300 transition"
           >
             {dark ? <SunIcon /> : <MoonIcon />}
@@ -92,13 +134,14 @@ export function Sidebar({ activeNav, onNavChange, isMobileOpen, onMobileClose, d
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto scrollbar-hide">
+        <nav aria-label="Sections" className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto scrollbar-hide">
           {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
             const active = activeNav === id
             return (
               <button
                 key={id}
                 onClick={() => { onNavChange(id); onMobileClose?.() }}
+                aria-current={active ? 'page' : undefined}
                 className={[
                   'w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all duration-200',
                   active
@@ -122,11 +165,11 @@ export function Sidebar({ activeNav, onNavChange, isMobileOpen, onMobileClose, d
 
         {/* Legal links */}
         <div className="flex items-center justify-center gap-2 mb-4 flex-wrap px-2">
-          <button onClick={() => { onNavChange('privacy'); onMobileClose?.() }} className="text-xs text-stone-300 dark:text-stone-600 hover:text-stone-400 dark:hover:text-stone-400 transition">Privacy</button>
-          <span className="text-stone-200 dark:text-stone-700 text-xs">·</span>
-          <button onClick={() => { onNavChange('release'); onMobileClose?.() }} className="text-xs text-stone-300 dark:text-stone-600 hover:text-stone-400 dark:hover:text-stone-400 transition">Release Notes</button>
-          <span className="text-stone-200 dark:text-stone-700 text-xs">·</span>
-          <button onClick={() => { onNavChange('terms'); onMobileClose?.() }} className="text-xs text-stone-300 dark:text-stone-600 hover:text-stone-400 dark:hover:text-stone-400 transition">Terms</button>
+          <button onClick={() => { onNavChange('privacy'); onMobileClose?.() }} aria-current={activeNav === 'privacy' ? 'page' : undefined} className="text-xs text-stone-500 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition">Privacy</button>
+          <span className="text-stone-300 dark:text-stone-600 text-xs" aria-hidden="true">·</span>
+          <button onClick={() => { onNavChange('release'); onMobileClose?.() }} aria-current={activeNav === 'release' ? 'page' : undefined} className="text-xs text-stone-500 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition">Release Notes</button>
+          <span className="text-stone-300 dark:text-stone-600 text-xs" aria-hidden="true">·</span>
+          <button onClick={() => { onNavChange('terms'); onMobileClose?.() }} aria-current={activeNav === 'terms' ? 'page' : undefined} className="text-xs text-stone-500 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition">Terms</button>
         </div>
       </aside>
     </>

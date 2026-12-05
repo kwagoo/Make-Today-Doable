@@ -20,15 +20,18 @@ function DotsMenu({ onEdit, onDelete, onClose }) {
   return (
     <div
       ref={ref}
+      role="menu"
       className="absolute right-0 top-8 z-10 w-36 bg-white dark:bg-stone-800 rounded-2xl border border-stone-100 dark:border-stone-700 py-1.5 animate-fade-in"
     >
       <button
+        role="menuitem"
         onClick={() => { onEdit(); onClose() }}
         className="w-full text-left px-4 py-2 text-sm text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-700 transition"
       >
         Edit
       </button>
       <button
+        role="menuitem"
         onClick={() => { onDelete(); onClose() }}
         className="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition"
       >
@@ -56,7 +59,7 @@ export function WinCard({ win, index, isActive, isNew, onStart, onComplete, onRe
         {/* Number circle */}
         <button
           onClick={() => win.completed ? onReactivate(win.id) : onComplete(win.id)}
-          title={win.completed ? 'Mark as not done' : 'Mark complete'}
+          aria-label={win.completed ? `Mark "${win.title}" as not done` : `Mark "${win.title}" complete`}
           className={`flex-shrink-0 w-9 h-9 rounded-full border-2 flex items-center justify-center text-sm font-semibold transition-all duration-200 cursor-pointer ${numClass} ${win.completed ? 'hover:opacity-60 hover:scale-105' : 'hover:scale-110'}`}
         >
           {win.completed ? '✓' : index + 1}
@@ -97,6 +100,9 @@ export function WinCard({ win, index, isActive, isNew, onStart, onComplete, onRe
               <div className="relative">
                 <button
                   onClick={() => setMenuOpen(v => !v)}
+                  aria-label={`More actions for ${win.title}`}
+                  aria-expanded={menuOpen}
+                  aria-haspopup="menu"
                   className="w-7 h-7 flex items-center justify-center rounded-xl text-stone-400 dark:text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-700 transition text-base leading-none"
                 >
                   ···
@@ -117,7 +123,7 @@ export function WinCard({ win, index, isActive, isNew, onStart, onComplete, onRe
               <span className="text-xs text-sage-500 dark:text-sage-400 font-medium">Done 🌿</span>
               <button
                 onClick={() => onReactivate(win.id)}
-                className="text-xs text-stone-300 dark:text-stone-600 hover:text-stone-500 dark:hover:text-stone-400 transition underline underline-offset-2"
+                className="text-xs text-stone-500 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition underline underline-offset-2"
               >
                 Undo
               </button>
@@ -139,7 +145,7 @@ export function EmptyWinSlot({ number, onAdd }) {
         {number}
       </div>
       <div className="flex-1 text-left">
-        <p className="text-sm font-medium text-stone-400 dark:text-stone-500 group-hover:text-stone-500 dark:group-hover:text-stone-400 transition">Add one more doable win</p>
+        <p className="text-sm font-medium text-stone-600 dark:text-stone-300 group-hover:text-stone-700 dark:group-hover:text-stone-200 transition">Add one more doable win</p>
         <p className="text-xs text-stone-300 dark:text-stone-600 mt-0.5">What would make today a little better?</p>
       </div>
       <span className="text-stone-300 dark:text-stone-600 group-hover:text-sage-400 text-xl font-light transition">+</span>

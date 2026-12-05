@@ -1,7 +1,7 @@
 export function NewDayModal({ onStartFresh, onContinue }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/20 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white dark:bg-stone-800 rounded-3xl w-full max-w-sm p-8 text-center animate-slide-up">
+      <div role="dialog" aria-modal="true" aria-labelledby="new-day-title" className="bg-white dark:bg-stone-800 rounded-3xl w-full max-w-sm p-8 text-center animate-slide-up">
         <div className="flex justify-center mb-5">
           <div className="w-14 h-14 rounded-2xl bg-sage-100 dark:bg-sage-900/40 flex items-center justify-center">
             <svg viewBox="0 0 24 24" fill="none" stroke="#5a8a5a" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7">
@@ -13,7 +13,7 @@ export function NewDayModal({ onStartFresh, onContinue }) {
             </svg>
           </div>
         </div>
-        <h2 className="text-lg font-semibold text-stone-800 dark:text-stone-100 mb-2">
+        <h2 id="new-day-title" className="text-lg font-semibold text-stone-800 dark:text-stone-100 mb-2">
           A new day has arrived
         </h2>
         <p className="text-sm text-stone-400 dark:text-stone-500 leading-relaxed mb-8">

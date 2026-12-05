@@ -131,7 +131,7 @@ function CreateModal({ onSave, onClose }) {
       <div className="bg-white dark:bg-stone-800 rounded-3xl w-full max-w-sm max-h-[90dvh] overflow-y-auto animate-slide-up">
         <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-stone-100 dark:border-stone-700">
           <h2 className="font-semibold text-stone-800 dark:text-stone-100 text-base">Create a routine</h2>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-xl text-stone-400 dark:text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-700 transition text-xl">×</button>
+          <button type="button" onClick={onClose} aria-label="Close" className="w-8 h-8 flex items-center justify-center rounded-xl text-stone-400 dark:text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-700 transition text-xl">×</button>
         </div>
 
         <form onSubmit={handleSave} className="px-6 py-5 space-y-5">
@@ -140,10 +140,12 @@ function CreateModal({ onSave, onClose }) {
           <div>
             <p className="text-xs text-stone-400 dark:text-stone-500 font-medium mb-2">Pick an icon</p>
             <div className="flex flex-wrap gap-2">
-              {ICON_OPTIONS.map(em => (
+              {ICON_OPTIONS.map((em, index) => (
                 <button
                   key={em} type="button"
                   onClick={() => setIcon(em)}
+                  aria-label={`Select icon ${index + 1}`}
+                  aria-pressed={icon === em}
                   className={`w-9 h-9 rounded-xl text-lg flex items-center justify-center transition border
                     ${icon === em ? 'bg-sage-100 border-sage-200 dark:bg-sage-900/40 dark:border-sage-800' : 'bg-stone-50 dark:bg-stone-700 border-stone-100 dark:border-stone-600 hover:bg-stone-100 dark:hover:bg-stone-600'}`}
                 >
@@ -155,8 +157,9 @@ function CreateModal({ onSave, onClose }) {
 
           {/* Name */}
           <div>
-            <label className="block text-xs text-stone-400 dark:text-stone-500 font-medium mb-1.5">Routine name</label>
+            <label htmlFor="routine-name" className="block text-xs text-stone-400 dark:text-stone-500 font-medium mb-1.5">Routine name</label>
             <input
+              id="routine-name"
               required value={title} onChange={e => setTitle(e.target.value)}
               placeholder="e.g. Morning Kickstart"
               maxLength={50}
@@ -166,8 +169,9 @@ function CreateModal({ onSave, onClose }) {
 
           {/* Description */}
           <div>
-            <label className="block text-xs text-stone-400 dark:text-stone-500 font-medium mb-1.5">Short description <span className="text-stone-300 dark:text-stone-600 font-normal">(optional)</span></label>
+            <label htmlFor="routine-desc" className="block text-xs text-stone-400 dark:text-stone-500 font-medium mb-1.5">Short description <span className="text-stone-300 dark:text-stone-600 font-normal">(optional)</span></label>
             <input
+              id="routine-desc"
               value={desc} onChange={e => setDesc(e.target.value)}
               placeholder="When is this routine helpful?"
               maxLength={80}
@@ -183,12 +187,14 @@ function CreateModal({ onSave, onClose }) {
                 <div key={i} className="space-y-1.5 bg-stone-50 dark:bg-stone-900/50 rounded-xl p-3 border border-stone-100 dark:border-stone-700">
                   <input
                     value={t.title} onChange={e => setTaskField(i, 'title', e.target.value)}
+                    aria-label={`Task ${i + 1}`}
                     placeholder={`Task ${i + 1}`}
                     maxLength={60}
                     className="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-stone-600 bg-white dark:bg-stone-800 text-stone-800 dark:text-stone-100 text-sm placeholder-stone-300 dark:placeholder-stone-600 focus:outline-none focus:ring-2 focus:ring-sage-200 dark:focus:ring-sage-800 transition"
                   />
                   <input
                     value={t.tinyStep} onChange={e => setTaskField(i, 'tinyStep', e.target.value)}
+                    aria-label={`Tiny first step for task ${i + 1}`}
                     placeholder="Tiny first step (optional)"
                     maxLength={80}
                     className="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-stone-600 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs placeholder-stone-300 dark:placeholder-stone-600 focus:outline-none focus:ring-2 focus:ring-sage-200 dark:focus:ring-sage-800 transition"
@@ -207,6 +213,7 @@ function CreateModal({ onSave, onClose }) {
                 return (
                   <button key={lvl} type="button"
                     onClick={() => setEnergy(lvl)}
+                    aria-pressed={energy === lvl}
                     className={`flex-1 py-2 rounded-xl border text-xs font-medium transition flex items-center justify-center gap-1
                       ${energy === lvl ? b.cls : 'bg-white dark:bg-stone-700 border-stone-200 dark:border-stone-600 text-stone-400 dark:text-stone-400 hover:bg-stone-50 dark:hover:bg-stone-600'}`}
                   >
@@ -224,6 +231,7 @@ function CreateModal({ onSave, onClose }) {
               {FOCUS_OPTIONS.map(min => (
                 <button key={min} type="button"
                   onClick={() => setFocus(min)}
+                  aria-pressed={focus === min}
                   className={`flex-1 py-2 rounded-xl border text-xs font-medium transition
                     ${focus === min ? 'bg-sage-50 border-sage-200 text-sage-700 dark:bg-sage-900/30 dark:border-sage-800 dark:text-sage-400' : 'bg-white dark:bg-stone-700 border-stone-200 dark:border-stone-600 text-stone-400 dark:text-stone-400 hover:bg-stone-50 dark:hover:bg-stone-600'}`}
                 >
@@ -275,12 +283,13 @@ function RoutineModal({ routine, hasExistingWins, onStart, onDelete, onClose }) 
               {routine.custom && (
                 <button onClick={() => { onDelete(routine.id); onClose() }}
                   className="w-8 h-8 flex items-center justify-center rounded-xl text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-400 transition text-sm"
-                  title="Delete routine"
+                  aria-label="Delete routine"
                 >
                   🗑
                 </button>
               )}
               <button onClick={onClose}
+                aria-label="Close"
                 className="w-8 h-8 flex items-center justify-center rounded-xl text-stone-400 dark:text-stone-500 hover:bg-black/5 dark:hover:bg-white/5 transition text-xl leading-none">
                 ×
               </button>
